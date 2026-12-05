@@ -1,50 +1,39 @@
-# NEXUSFLOW AI
-From Information Chaos to Action. Upload PDFs or paste emails, get tasks, deadlines, workflows, drafts and calendar files. Runs locally, costs nothing.
+# NEXUSFLOW AI — Personal Learning Coach
 
-## Run it (Windows)
-1. Double-click `start-backend.bat` (leave the window open).
-2. Double-click `start-frontend.bat` (a second window; the browser opens at http://localhost:5173).
-3. Add your free Gemini key: open `backend\.env` in Notepad, write `GEMINI_API_KEY=your_key` (get one at https://aistudio.google.com/apikey), save, then close and restart the backend window.
+AI-Powered Personal Learning Coach built for **PS 01**: run a diagnostic quiz (from a large free-course catalog, any custom topic, or uploaded PDF/lecture notes), summarize topic-wise scores to identify weak topics, and generate a focused **3–5 step study plan** with free-course resource links, live progress tracking and `.ics` schedule export.
 
-Without a key the app still works in rule-based fallback mode. Fallback results are always labeled "NOT AI".
+The catalog ships with **92 free courses across 10 categories** (Programming, Web Development, Data Science and AI/ML, Computer Science, Mathematics, Science, Business and Economics, Languages, Competitive Exams, Design), sourced from freeCodeCamp, Khan Academy, MIT OpenCourseWare, Harvard CS50, Coursera audit tracks, Kaggle Learn, Google/Microsoft Learn, W3Schools, NPTEL, Duolingo and more. Browse/search it in the app or via `GET /api/coach/catalog?q=python&category=Programming`.
 
-## Manual commands
-Backend:  cd backend ; venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
-Frontend: cd frontend ; npm.cmd run dev
-Tests:    cd backend ; venv\Scripts\python.exe -m pytest -q
+## Run Manually (PowerShell)
 
-## Structure
-backend/app: main.py, config.py, database.py, schemas.py, api/ (documents, analysis, tasks, workflows, actions, system), services/ (gemini, document, extraction, priority, workflow, export), utils/ (validation, json_parser)
-frontend/src: App.tsx, api.ts, components/, pages/
+**Terminal 1 (Backend):**
+```powershell
+cd backend
+.\venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
 
-## Endpoints
-POST /api/documents/upload, POST /api/documents/text, GET /api/documents, DELETE /api/documents/{id}
-POST /api/analyze, GET /api/tasks, PATCH /api/tasks/{id}, DELETE /api/tasks/{id}
-POST /api/workflows/generate, GET /api/workflows
-POST /api/actions/generate, POST /api/actions/approve, GET /api/actions/calendar/{id} (ICS)
-GET /api/activity, GET /api/stats, GET /api/health
-Docs: http://localhost:8000/docs
+**Terminal 2 (Frontend):**
+```powershell
+cd frontend
+npm.cmd run dev
+```
 
-## How it works
-- PDF text via PyMuPDF. Scanned PDFs are rejected with a clear message (no OCR in the MVP).
-- Gemini returns strict JSON validated by Pydantic. If Gemini fails (no key, quota, bad JSON), a deterministic rule-based extractor runs and the UI says so.
-- Vague dates ("next Friday", "March 5" without a year) are never guessed: the task is flagged "Deadline unclear".
-- Priority is rule-based and explainable: urgency (0-4) + importance (0-2) + dependents (0-2). Score 6+ Critical, 4-5 High, 2-3 Medium, else Low. Each task shows its score breakdown under Details.
-- Action Center only generates text and ICS files. "Approve" records approval; nothing is ever sent because no email integration exists.
+Open http://localhost:5173/ (API docs: http://127.0.0.1:8000/docs).
 
-## Demo script (2 minutes)
-1. Documents > Paste email > paste a messy email with deadlines > Add document (auto-analyzes).
-2. Open Insights to show the extraction, then My Tasks to show evidence, priority reason and the "Deadline unclear" flag.
-3. Workflow button on the document for the timeline; complete a task and watch progress move.
-4. Action Center: email draft, checklist, calendar > Download .ics.
-5. Activity Log shows every step.
+## AI Configuration
+Add your Gemini API key in `backend\.env`:
+```env
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+Without a key (or on API errors), curated diagnostic banks and deterministic fallback study plans run automatically and are labeled `NOT AI`.
 
-## Sample demo
-Documents > "Try the sample investor request". It runs through the normal pipeline (add, analyze). It extracts 3 deliverables, marks "Friday" as inferred (not a stated date), and shows a suggested date for you to confirm in My Tasks. Calendar reminders and .ics export only include tasks whose date you confirmed. Then use Workflow on the document, and Action Center for the response email and checklist.
+## Tests & Build
+```powershell
+cd backend ; .\venv\Scripts\python.exe -m pytest -q
+cd frontend ; npm.cmd run build
+```
 
-## Reprocessing
-Re-analyzing a document never duplicates tasks. Tasks you edited, re-prioritized, confirmed a date on, or completed are kept as they are.
-
-## Notes
-- Pick another model with GEMINI_MODEL in backend\.env if the default gemini-3.5-flash-lite is not available for your key.
-- Data lives in backend\nexusflow.db (delete the file to reset).
+## Project Structure
+- `backend/app`: `main.py`, `config.py`, `database.py`, `schemas.py`, `api/` (`coach`, `documents`, `system`), `services/` (`coach_service`, `course_service`, `document_service`, `export_service`, `gemini_service`), `data/course_catalog.json`, `utils/` (`json_parser`, `validation`)
+- `frontend/src`: `App.tsx`, `api.ts`, `ctx.ts`, `types.ts`, `components/` (`Topbar`, `Sidebar`, `StatCard`, `PriorityBadge`, `TopicChart`, `DocumentUploader`), `pages/` (`Dashboard`, `DiagnosticQuiz`, `StudyPlan`, `Documents`, `ActivityLog`, `SettingsPage`)

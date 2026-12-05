@@ -1,6 +1,5 @@
-import json
 from fastapi import APIRouter, File, HTTPException, UploadFile
-from ..database import get_db, new_id, now, log_event
+from ..database import get_db, log_event, new_id, now
 from ..schemas import TextIn
 from ..services.document_service import extract_pdf_text
 from ..utils.validation import validate_text, validate_upload
@@ -10,21 +9,24 @@ router = APIRouter(prefix="/api/documents", tags=["documents"])
 
 def doc_row(r) -> dict:
     return {
-        "id": r["id"], "filename": r["filename"], "document_type": r["document_type"], "summary": r["summary"],
-        "created_at": r["created_at"], "analyzed": r["analysis_source"] is not None,
-        "analysis_source": r["analysis_source"], "analysis_note": r["analysis_note"],
+        "id": r["id"],
+        "filename": r["filename"],
+        "document_type": r["document_type"],
+        "created_at": r["created_at"],
         "char_count": len(r["extracted_text"] or ""),
-        "analysis": json.loads(r["analysis_json"]) if r["analysis_json"] else None,
+        "preview": (r["extracted_text"] or "")[:220],
     }
 
 
 def _insert(filename: str, text: str, kind: str) -> dict:
     did = new_id("doc")
     with get_db() as db:
-        db.execute("INSERT INTO documents (id,filename,document_type,extracted_text,created_at) VALUES (?,?,?,?,?)",
-                   (did, filename, kind, text, now()))
+        db.execute(
+            "INSERT INTO documents (id,filename,document_type,extracted_text,created_at) VALUES (?,?,?,?,?)",
+            (did, filename, kind, text, now()),
+        )
         r = db.execute("SELECT * FROM documents WHERE id=?", (did,)).fetchone()
-    log_event("document_uploaded", f"Added '{filename}' ({len(text)} chars)")
+    log_event("notes_uploaded", f"Added study notes '{filename}' ({len(text)} chars)")
     return doc_row(r)
 
 
@@ -45,10 +47,10 @@ def add_text(body: TextIn):
     try:
         text = validate_text(body.text)
     except HTTPException as e:
-        log_event("error", f"Text rejected: {e.detail}")
+        log_event("error", f"Notes rejected: {e.detail}")
         raise
-    kind = "email" if body.kind == "email" else "text"
-    name = (body.title or "").strip() or ("Pasted email" if kind == "email" else "Pasted text")
+    kind = "notes" if body.kind == "text" else body.kind
+    name = (body.title or "").strip() or "Pasted study notes"
     return _insert(name, text, kind)
 
 
@@ -64,7 +66,6 @@ def delete_document(doc_id: str):
     with get_db() as db:
         r = db.execute("SELECT filename FROM documents WHERE id=?", (doc_id,)).fetchone()
         if not r:
-            raise HTTPException(404, "Document not found.")
-        db.execute("DELETE FROM tasks WHERE document_id=?", (doc_id,))
+            raise HTTPException(404, "Study notes not found.")
         db.execute("DELETE FROM documents WHERE id=?", (doc_id,))
-    log_event("document_removed", f"Removed '{r['filename']}' and its tasks")
+    log_event("notes_removed", f"Removed study notes '{r['filename']}'")

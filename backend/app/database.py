@@ -1,32 +1,60 @@
 import sqlite3
 import uuid
-from datetime import datetime, timezone
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from . import config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
-  id TEXT PRIMARY KEY, filename TEXT NOT NULL, document_type TEXT,
-  extracted_text TEXT, summary TEXT, created_at TEXT NOT NULL,
-  analysis_json TEXT, analysis_source TEXT, analysis_note TEXT
-);
-CREATE TABLE IF NOT EXISTS tasks (
-  id TEXT PRIMARY KEY, document_id TEXT, title TEXT NOT NULL, description TEXT,
-  priority TEXT NOT NULL DEFAULT 'Medium', due_date TEXT, status TEXT NOT NULL DEFAULT 'pending',
-  evidence TEXT, created_at TEXT NOT NULL,
-  dependencies TEXT DEFAULT '[]', next_action TEXT, priority_reason TEXT, due_uncertain INTEGER DEFAULT 0,
-  priority_locked INTEGER DEFAULT 0, inferred_date TEXT, inferred_label TEXT, user_edited INTEGER DEFAULT 0, norm_key TEXT
-);
-CREATE TABLE IF NOT EXISTS workflows (
-  id TEXT PRIMARY KEY, title TEXT NOT NULL, objective TEXT, steps_json TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL, completion_criteria TEXT
-);
-CREATE TABLE IF NOT EXISTS actions (
-  id TEXT PRIMARY KEY, workflow_id TEXT, action_type TEXT NOT NULL, content TEXT NOT NULL,
-  approval_status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL, title TEXT
+  id TEXT PRIMARY KEY,
+  filename TEXT NOT NULL,
+  document_type TEXT,
+  extracted_text TEXT,
+  created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS activity_logs (
-  id TEXT PRIMARY KEY, event_type TEXT NOT NULL, description TEXT, created_at TEXT NOT NULL
+  id TEXT PRIMARY KEY,
+  event_type TEXT NOT NULL,
+  description TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS quizzes (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  difficulty TEXT NOT NULL DEFAULT 'intermediate',
+  source_doc_id TEXT,
+  source_type TEXT NOT NULL DEFAULT 'topic',
+  course_id TEXT,
+  generation_source TEXT NOT NULL,
+  generation_note TEXT DEFAULT '',
+  questions_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id TEXT PRIMARY KEY,
+  quiz_id TEXT NOT NULL,
+  answers_json TEXT NOT NULL,
+  overall_score INTEGER NOT NULL,
+  correct_count INTEGER NOT NULL,
+  total_count INTEGER NOT NULL,
+  topic_scores_json TEXT NOT NULL,
+  weak_topics_json TEXT NOT NULL,
+  diagnostic_summary TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS study_plans (
+  id TEXT PRIMARY KEY,
+  attempt_id TEXT NOT NULL,
+  quiz_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  objective TEXT NOT NULL,
+  weak_topics_json TEXT NOT NULL,
+  steps_json TEXT NOT NULL,
+  completion_criteria TEXT NOT NULL,
+  generation_source TEXT NOT NULL,
+  generation_note TEXT DEFAULT '',
+  created_at TEXT NOT NULL
 );
 """
 
@@ -53,10 +81,10 @@ def get_db():
 def init_db() -> None:
     with get_db() as db:
         db.executescript(SCHEMA)
-        cols = {r[1] for r in db.execute("PRAGMA table_info(tasks)")}
-        for c, t in (("inferred_date", "TEXT"), ("inferred_label", "TEXT"), ("user_edited", "INTEGER DEFAULT 0"), ("norm_key", "TEXT")):
-            if c not in cols:
-                db.execute(f"ALTER TABLE tasks ADD COLUMN {c} {t}")
+        # Lightweight migration for databases created before the course catalog.
+        quiz_cols = {r[1] for r in db.execute("PRAGMA table_info(quizzes)").fetchall()}
+        if "course_id" not in quiz_cols:
+            db.execute("ALTER TABLE quizzes ADD COLUMN course_id TEXT")
 
 
 def log_event(event_type: str, description: str) -> None:

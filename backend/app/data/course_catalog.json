@@ -1,0 +1,845 @@
+{
+  "version": 1,
+  "categories": [
+    "Programming",
+    "Web Development",
+    "Data Science and AI/ML",
+    "Computer Science",
+    "Mathematics",
+    "Science",
+    "Business and Economics",
+    "Languages",
+    "Competitive Exams",
+    "Design"
+  ],
+  "courses": [
+    {
+      "id": "python-fcc",
+      "title": "Scientific Computing with Python",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+      "topics": ["Python basics", "Control flow and functions", "Data structures", "Object-oriented programming", "Numerical computing"]
+    },
+    {
+      "id": "cs50p",
+      "title": "CS50's Introduction to Programming with Python",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "Harvard CS50",
+      "source_url": "https://cs50.harvard.edu/python/",
+      "topics": ["Functions and variables", "Conditionals and loops", "Exceptions", "File I/O", "Object-oriented Python", "Regular expressions"]
+    },
+    {
+      "id": "google-python-class",
+      "title": "Google's Python Class",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "Google Developers",
+      "source_url": "https://developers.google.com/edu/python",
+      "topics": ["Python setup", "Strings and lists", "Dictionaries and files", "Regular expressions", "Standard library utilities"]
+    },
+    {
+      "id": "javascript-fcc",
+      "title": "JavaScript Algorithms and Data Structures",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/",
+      "topics": ["JavaScript syntax", "ES6 features", "Regular expressions", "Functional programming", "Algorithm scripting"]
+    },
+    {
+      "id": "java-helsinki",
+      "title": "Java Programming",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "University of Helsinki",
+      "source_url": "https://java-programming.mooc.fi/",
+      "topics": ["Java basics", "Object-oriented design", "Collections", "Algorithms", "Testing"]
+    },
+    {
+      "id": "rust-book",
+      "title": "The Rust Programming Language",
+      "category": "Programming",
+      "level": "intermediate",
+      "source": "Rust Project",
+      "source_url": "https://doc.rust-lang.org/book/",
+      "topics": ["Ownership and borrowing", "Structs and enums", "Error handling", "Traits and generics", "Concurrency"]
+    },
+    {
+      "id": "go-tour",
+      "title": "A Tour of Go",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "Go Project",
+      "source_url": "https://go.dev/tour/",
+      "topics": ["Packages and imports", "Flow control", "Structs and slices", "Methods and interfaces", "Concurrency"]
+    },
+    {
+      "id": "cpp-w3schools",
+      "title": "C++ Tutorial",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "W3Schools",
+      "source_url": "https://www.w3schools.com/cpp/",
+      "topics": ["Syntax and data types", "Classes and objects", "Inheritance", "Pointers and references", "STL basics"]
+    },
+    {
+      "id": "nptel-python-dsa",
+      "title": "Programming, Data Structures and Algorithms Using Python",
+      "category": "Programming",
+      "level": "intermediate",
+      "source": "NPTEL",
+      "source_url": "https://nptel.ac.in/courses/106106145",
+      "topics": ["Python programming", "Data structures", "Algorithms", "Complexity", "Problem solving"]
+    },
+    {
+      "id": "microsoft-csharp-first-steps",
+      "title": "Write Your First Code Using C#",
+      "category": "Programming",
+      "level": "beginner",
+      "source": "Microsoft Learn",
+      "source_url": "https://learn.microsoft.com/en-us/training/paths/csharp-first-steps/",
+      "topics": ["C# syntax", "Variables and data types", "Console apps", "Methods", "Debugging"]
+    },
+    {
+      "id": "responsive-web-fcc",
+      "title": "Responsive Web Design",
+      "category": "Web Development",
+      "level": "beginner",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+      "topics": ["HTML structure", "CSS selectors", "Flexbox", "CSS Grid", "Responsive design"]
+    },
+    {
+      "id": "frontend-libraries-fcc",
+      "title": "Front End Development Libraries",
+      "category": "Web Development",
+      "level": "intermediate",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/front-end-development-libraries/",
+      "topics": ["React components", "State and props", "Redux", "Bootstrap", "Sass"]
+    },
+    {
+      "id": "backend-apis-fcc",
+      "title": "Back End Development and APIs",
+      "category": "Web Development",
+      "level": "intermediate",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/back-end-development-and-apis/",
+      "topics": ["Node.js", "Express", "MongoDB", "REST APIs", "Authentication"]
+    },
+    {
+      "id": "cs50w",
+      "title": "CS50's Web Programming with Python and JavaScript",
+      "category": "Web Development",
+      "level": "intermediate",
+      "source": "Harvard CS50",
+      "source_url": "https://cs50.harvard.edu/web/",
+      "topics": ["Django", "SQL models", "JavaScript and APIs", "React", "Scalability and security"]
+    },
+    {
+      "id": "odin-fullstack-js",
+      "title": "The Odin Project: Full Stack JavaScript",
+      "category": "Web Development",
+      "level": "intermediate",
+      "source": "The Odin Project",
+      "source_url": "https://www.theodinproject.com/paths/full-stack-javascript",
+      "topics": ["HTML and CSS", "JavaScript", "Node.js", "React", "Databases"]
+    },
+    {
+      "id": "mdn-learn-web-dev",
+      "title": "MDN Learn Web Development",
+      "category": "Web Development",
+      "level": "beginner",
+      "source": "MDN Web Docs",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn",
+      "topics": ["HTML", "CSS", "JavaScript", "Accessibility", "Web APIs"]
+    },
+    {
+      "id": "html-w3schools",
+      "title": "HTML Tutorial",
+      "category": "Web Development",
+      "level": "beginner",
+      "source": "W3Schools",
+      "source_url": "https://www.w3schools.com/html/",
+      "topics": ["Elements and attributes", "Forms", "Media", "Semantic HTML", "Accessibility"]
+    },
+    {
+      "id": "css-w3schools",
+      "title": "CSS Tutorial",
+      "category": "Web Development",
+      "level": "beginner",
+      "source": "W3Schools",
+      "source_url": "https://www.w3schools.com/css/",
+      "topics": ["Selectors", "Box model", "Flexbox", "Grid", "Media queries"]
+    },
+    {
+      "id": "react-w3schools",
+      "title": "React Tutorial",
+      "category": "Web Development",
+      "level": "intermediate",
+      "source": "W3Schools",
+      "source_url": "https://www.w3schools.com/react/",
+      "topics": ["JSX", "Components and props", "State and hooks", "Events", "Routing"]
+    },
+    {
+      "id": "kaggle-python",
+      "title": "Python",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/python",
+      "topics": ["Python syntax", "Functions", "Lists and dictionaries", "Loops", "Libraries"]
+    },
+    {
+      "id": "kaggle-intro-ml",
+      "title": "Intro to Machine Learning",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "topics": ["Model fitting", "Validation", "Underfitting and overfitting", "Random forests", "Model evaluation"]
+    },
+    {
+      "id": "kaggle-pandas",
+      "title": "Pandas",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/pandas",
+      "topics": ["DataFrames", "Indexing", "Summary functions", "Grouping", "Merging"]
+    },
+    {
+      "id": "kaggle-data-viz",
+      "title": "Data Visualization",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/data-visualization",
+      "topics": ["Seaborn", "Line charts", "Bar charts", "Distributions", "Heatmaps"]
+    },
+    {
+      "id": "kaggle-sql",
+      "title": "Intro to SQL",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/intro-to-sql",
+      "topics": ["SELECT", "WHERE", "GROUP BY", "JOINs", "BigQuery"]
+    },
+    {
+      "id": "kaggle-feature-engineering",
+      "title": "Feature Engineering",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/feature-engineering",
+      "topics": ["Missing values", "Categorical encoding", "Feature crosses", "Target encoding", "Data leakage"]
+    },
+    {
+      "id": "kaggle-deep-learning",
+      "title": "Intro to Deep Learning",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/intro-to-deep-learning",
+      "topics": ["Neural networks", "Layers and activation", "Stochastic gradient descent", "Overfitting", "Dropout"]
+    },
+    {
+      "id": "kaggle-computer-vision",
+      "title": "Computer Vision",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/computer-vision",
+      "topics": ["Convolutional networks", "Image augmentation", "Transfer learning", "Pooling", "Vision models"]
+    },
+    {
+      "id": "kaggle-nlp",
+      "title": "Natural Language Processing",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Kaggle Learn",
+      "source_url": "https://www.kaggle.com/learn/natural-language-processing",
+      "topics": ["Text preprocessing", "Bag of words", "Embeddings", "Recurrent networks", "Transformers"]
+    },
+    {
+      "id": "google-ml-crash-course",
+      "title": "Machine Learning Crash Course",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Google Developers",
+      "source_url": "https://developers.google.com/machine-learning/crash-course",
+      "topics": ["Linear regression", "Classification", "Generalization", "Neural networks", "Fairness"]
+    },
+    {
+      "id": "coursera-ml-specialization",
+      "title": "Machine Learning Specialization",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Coursera (DeepLearning.AI & Stanford)",
+      "source_url": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "topics": ["Supervised learning", "Linear regression", "Logistic regression", "Neural networks", "Recommender systems"]
+    },
+    {
+      "id": "cs50-ai",
+      "title": "CS50's Introduction to Artificial Intelligence with Python",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Harvard CS50",
+      "source_url": "https://cs50.harvard.edu/ai/",
+      "topics": ["Search algorithms", "Knowledge representation", "Uncertainty", "Optimization", "Machine learning"]
+    },
+    {
+      "id": "fastai-practical-dl",
+      "title": "Practical Deep Learning for Coders",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "fast.ai",
+      "source_url": "https://course.fast.ai/",
+      "topics": ["Deep learning basics", "Computer vision", "Natural language processing", "Tabular data", "Model deployment"]
+    },
+    {
+      "id": "huggingface-nlp-course",
+      "title": "Hugging Face NLP Course",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "Hugging Face",
+      "source_url": "https://huggingface.co/learn/nlp-course",
+      "topics": ["Transformers", "Tokenizers", "Fine-tuning", "Datasets", "Model sharing"]
+    },
+    {
+      "id": "nptel-intro-ml",
+      "title": "Introduction to Machine Learning",
+      "category": "Data Science and AI/ML",
+      "level": "intermediate",
+      "source": "NPTEL",
+      "source_url": "https://nptel.ac.in/courses/106106139",
+      "topics": ["Supervised learning", "Unsupervised learning", "Regression", "Classification", "Clustering"]
+    },
+    {
+      "id": "microsoft-data-analytics",
+      "title": "Get Started with Microsoft Data Analytics",
+      "category": "Data Science and AI/ML",
+      "level": "beginner",
+      "source": "Microsoft Learn",
+      "source_url": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/",
+      "topics": ["Power BI", "Data modeling", "Visualizations", "DAX", "Dashboards"]
+    },
+    {
+      "id": "cs50x",
+      "title": "CS50x: Introduction to Computer Science",
+      "category": "Computer Science",
+      "level": "beginner",
+      "source": "Harvard CS50",
+      "source_url": "https://cs50.harvard.edu/x/",
+      "topics": ["Algorithms", "Data structures", "Memory", "Python", "SQL and web"]
+    },
+    {
+      "id": "mit-6-006",
+      "title": "Introduction to Algorithms",
+      "category": "Computer Science",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+      "topics": ["Sorting", "Hashing", "Trees", "Graphs", "Dynamic programming"]
+    },
+    {
+      "id": "mit-6-0001",
+      "title": "Introduction to Computer Science and Programming in Python",
+      "category": "Computer Science",
+      "level": "beginner",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "topics": ["Python basics", "Recursion", "Complexity", "Object-oriented programming", "Search algorithms"]
+    },
+    {
+      "id": "mit-6-042j",
+      "title": "Mathematics for Computer Science",
+      "category": "Computer Science",
+      "level": "intermediate",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+      "topics": ["Proofs", "Set theory", "Graph theory", "Number theory", "Probability"]
+    },
+    {
+      "id": "mit-6-824",
+      "title": "Distributed Systems (6.824)",
+      "category": "Computer Science",
+      "level": "advanced",
+      "source": "MIT PDOS",
+      "source_url": "https://pdos.csail.mit.edu/6.824/",
+      "topics": ["RPC", "Consensus", "Replication", "Fault tolerance", "Distributed storage"]
+    },
+    {
+      "id": "mit-6-034",
+      "title": "Artificial Intelligence",
+      "category": "Computer Science",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "topics": ["Search", "Constraint satisfaction", "Machine learning", "Planning", "Natural language"]
+    },
+    {
+      "id": "khan-computer-science",
+      "title": "Computer Science",
+      "category": "Computer Science",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/computing/computer-science",
+      "topics": ["Algorithms", "Cryptography", "Information theory", "Internet", "Programming basics"]
+    },
+    {
+      "id": "fcc-relational-database",
+      "title": "Relational Database",
+      "category": "Computer Science",
+      "level": "beginner",
+      "source": "freeCodeCamp",
+      "source_url": "https://www.freecodecamp.org/learn/relational-database/",
+      "topics": ["Bash", "PostgreSQL", "SQL queries", "Database design", "Git"]
+    },
+    {
+      "id": "teach-yourself-cs",
+      "title": "Teach Yourself Computer Science",
+      "category": "Computer Science",
+      "level": "intermediate",
+      "source": "Teach Yourself CS",
+      "source_url": "https://teachyourselfcs.com/",
+      "topics": ["Programming", "Computer architecture", "Algorithms", "Operating systems", "Networks"]
+    },
+    {
+      "id": "nand2tetris",
+      "title": "Build a Modern Computer from First Principles",
+      "category": "Computer Science",
+      "level": "intermediate",
+      "source": "Nand2Tetris",
+      "source_url": "https://www.nand2tetris.org/",
+      "topics": ["Logic gates", "Computer architecture", "Assembly", "Virtual machine", "Compiler"]
+    },
+    {
+      "id": "nptel-programming-data-structures",
+      "title": "Programming and Data Structure",
+      "category": "Computer Science",
+      "level": "intermediate",
+      "source": "NPTEL",
+      "source_url": "https://nptel.ac.in/courses/106105085",
+      "topics": ["C programming", "Arrays and pointers", "Linked lists", "Trees", "Sorting and searching"]
+    },
+    {
+      "id": "microsoft-azure-fundamentals",
+      "title": "Azure Fundamentals",
+      "category": "Computer Science",
+      "level": "beginner",
+      "source": "Microsoft Learn",
+      "source_url": "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/",
+      "topics": ["Cloud concepts", "Azure core services", "Azure architecture", "Azure pricing", "Governance"]
+    },
+    {
+      "id": "khan-algebra",
+      "title": "Algebra 1",
+      "category": "Mathematics",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/algebra",
+      "topics": ["Linear equations", "Inequalities", "Functions", "Systems of equations", "Polynomials"]
+    },
+    {
+      "id": "khan-geometry",
+      "title": "Geometry",
+      "category": "Mathematics",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/geometry",
+      "topics": ["Angles", "Triangles", "Circles", "Area and volume", "Coordinate geometry"]
+    },
+    {
+      "id": "khan-trigonometry",
+      "title": "Trigonometry",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/trigonometry",
+      "topics": ["Unit circle", "Trig identities", "Sine and cosine rules", "Graphs", "Inverse functions"]
+    },
+    {
+      "id": "khan-calculus-1",
+      "title": "Calculus 1",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/calculus-1",
+      "topics": ["Limits", "Derivatives", "Chain rule", "Applications", "Integration basics"]
+    },
+    {
+      "id": "khan-linear-algebra",
+      "title": "Linear Algebra",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/linear-algebra",
+      "topics": ["Vectors", "Matrices", "Linear transformations", "Determinants", "Eigenvalues"]
+    },
+    {
+      "id": "khan-statistics-probability",
+      "title": "Statistics and Probability",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/math/statistics-probability",
+      "topics": ["Descriptive statistics", "Probability", "Distributions", "Sampling", "Inference"]
+    },
+    {
+      "id": "mit-18-01sc",
+      "title": "Single Variable Calculus",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "topics": ["Derivatives", "Integration", "Series", "Differential equations", "Applications"]
+    },
+    {
+      "id": "mit-18-06",
+      "title": "Linear Algebra",
+      "category": "Mathematics",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "topics": ["Vector spaces", "Matrices", "Eigenvalues", "Orthogonality", "Singular value decomposition"]
+    },
+    {
+      "id": "paul-online-math-notes",
+      "title": "Paul's Online Math Notes",
+      "category": "Mathematics",
+      "level": "intermediate",
+      "source": "Lamar University",
+      "source_url": "https://tutorial.math.lamar.edu/",
+      "topics": ["Algebra", "Calculus I", "Calculus II", "Differential equations", "Practice problems"]
+    },
+    {
+      "id": "khan-physics",
+      "title": "Physics",
+      "category": "Science",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/science/physics",
+      "topics": ["Motion", "Forces", "Energy", "Waves", "Electricity and magnetism"]
+    },
+    {
+      "id": "khan-biology",
+      "title": "Biology",
+      "category": "Science",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/science/biology",
+      "topics": ["Cells", "Genetics", "Evolution", "Ecology", "Human biology"]
+    },
+    {
+      "id": "khan-chemistry",
+      "title": "Chemistry",
+      "category": "Science",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/science/chemistry",
+      "topics": ["Atoms", "Chemical bonds", "Stoichiometry", "Thermodynamics", "Equilibrium"]
+    },
+    {
+      "id": "mit-8-01sc",
+      "title": "Classical Mechanics",
+      "category": "Science",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "topics": ["Kinematics", "Newton's laws", "Work and energy", "Momentum", "Rotational motion"]
+    },
+    {
+      "id": "mit-5-111sc",
+      "title": "Principles of Chemical Science",
+      "category": "Science",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/",
+      "topics": ["Atomic structure", "Bonding", "Thermodynamics", "Kinetics", "Electrochemistry"]
+    },
+    {
+      "id": "mit-7-016",
+      "title": "Introductory Biology",
+      "category": "Science",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/",
+      "topics": ["Biochemistry", "Genetics", "Molecular biology", "Cell biology", "Evolution"]
+    },
+    {
+      "id": "khan-cosmology-astronomy",
+      "title": "Cosmology and Astronomy",
+      "category": "Science",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/science/cosmology-and-astronomy",
+      "topics": ["Solar system", "Stars", "Galaxies", "Big Bang", "Life in the universe"]
+    },
+    {
+      "id": "phet-simulations",
+      "title": "PhET Interactive Science Simulations",
+      "category": "Science",
+      "level": "beginner",
+      "source": "University of Colorado Boulder",
+      "source_url": "https://phet.colorado.edu/en/simulations/browse",
+      "topics": ["Physics simulations", "Chemistry simulations", "Math simulations", "Earth science", "Biology"]
+    },
+    {
+      "id": "khan-microeconomics",
+      "title": "Microeconomics",
+      "category": "Business and Economics",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/economics-finance-domain/microeconomics",
+      "topics": ["Supply and demand", "Elasticity", "Market structures", "Consumer theory", "Factor markets"]
+    },
+    {
+      "id": "khan-macroeconomics",
+      "title": "Macroeconomics",
+      "category": "Business and Economics",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/economics-finance-domain/macroeconomics",
+      "topics": ["GDP", "Inflation", "Unemployment", "Monetary policy", "Fiscal policy"]
+    },
+    {
+      "id": "khan-finance-capital-markets",
+      "title": "Finance and Capital Markets",
+      "category": "Business and Economics",
+      "level": "intermediate",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/economics-finance-domain/core-finance",
+      "topics": ["Interest", "Stocks and bonds", "Risk and return", "Options", "Corporate finance"]
+    },
+    {
+      "id": "mit-14-01",
+      "title": "Principles of Microeconomics (14.01SC)",
+      "category": "Business and Economics",
+      "level": "intermediate",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/",
+      "topics": ["Consumer behavior", "Firms and markets", "Competition", "Monopoly", "Welfare economics"]
+    },
+    {
+      "id": "mit-15-401",
+      "title": "Finance Theory I",
+      "category": "Business and Economics",
+      "level": "advanced",
+      "source": "MIT OpenCourseWare",
+      "source_url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+      "topics": ["Present value", "Fixed income", "Equities", "Portfolio theory", "Capital budgeting"]
+    },
+    {
+      "id": "coursera-financial-markets",
+      "title": "Financial Markets",
+      "category": "Business and Economics",
+      "level": "beginner",
+      "source": "Coursera (Yale University)",
+      "source_url": "https://www.coursera.org/learn/financial-markets-global",
+      "topics": ["Risk management", "Behavioral finance", "Stocks", "Bonds", "Derivatives"]
+    },
+    {
+      "id": "coursera-game-theory",
+      "title": "Game Theory",
+      "category": "Business and Economics",
+      "level": "intermediate",
+      "source": "Coursera (Stanford University)",
+      "source_url": "https://www.coursera.org/learn/game-theory-1",
+      "topics": ["Nash equilibrium", "Dominant strategies", "Mixed strategies", "Repeated games", "Auctions"]
+    },
+    {
+      "id": "google-project-management",
+      "title": "Google Project Management",
+      "category": "Business and Economics",
+      "level": "beginner",
+      "source": "Coursera (Google)",
+      "source_url": "https://www.coursera.org/professional-certificates/google-project-management",
+      "topics": ["Project initiation", "Planning", "Agile", "Risk management", "Stakeholder communication"]
+    },
+    {
+      "id": "google-digital-marketing",
+      "title": "Google Digital Marketing and E-commerce",
+      "category": "Business and Economics",
+      "level": "beginner",
+      "source": "Coursera (Google)",
+      "source_url": "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce",
+      "topics": ["Marketing analytics", "SEO", "Social media", "Email marketing", "E-commerce"]
+    },
+    {
+      "id": "duolingo-spanish",
+      "title": "Learn Spanish",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/es/en/Learn-Spanish",
+      "topics": ["Vocabulary", "Grammar", "Listening", "Speaking", "Reading"]
+    },
+    {
+      "id": "duolingo-french",
+      "title": "Learn French",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/fr/en/Learn-French",
+      "topics": ["Vocabulary", "Grammar", "Pronunciation", "Listening", "Writing"]
+    },
+    {
+      "id": "duolingo-german",
+      "title": "Learn German",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/de/en/Learn-German",
+      "topics": ["Vocabulary", "Cases", "Word order", "Listening", "Speaking"]
+    },
+    {
+      "id": "duolingo-japanese",
+      "title": "Learn Japanese",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/ja/en/Learn-Japanese",
+      "topics": ["Hiragana", "Katakana", "Kanji", "Grammar", "Conversation"]
+    },
+    {
+      "id": "duolingo-korean",
+      "title": "Learn Korean",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/ko/en/Learn-Korean",
+      "topics": ["Hangul", "Grammar", "Vocabulary", "Listening", "Speaking"]
+    },
+    {
+      "id": "duolingo-chinese",
+      "title": "Learn Chinese",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "Duolingo",
+      "source_url": "https://www.duolingo.com/course/zh/en/Learn-Chinese",
+      "topics": ["Pinyin", "Tones", "Characters", "Grammar", "Conversation"]
+    },
+    {
+      "id": "bbc-learning-english",
+      "title": "Learning English",
+      "category": "Languages",
+      "level": "beginner",
+      "source": "BBC",
+      "source_url": "https://www.bbc.co.uk/learningenglish/",
+      "topics": ["Everyday English", "Grammar", "Vocabulary", "Listening", "Pronunciation"]
+    },
+    {
+      "id": "khan-sat",
+      "title": "SAT Prep",
+      "category": "Competitive Exams",
+      "level": "beginner",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/test-prep/sat",
+      "topics": ["Algebra", "Problem solving", "Reading", "Writing", "Test strategy"]
+    },
+    {
+      "id": "khan-lsat",
+      "title": "LSAT Prep",
+      "category": "Competitive Exams",
+      "level": "advanced",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/test-prep/lsat",
+      "topics": ["Logical reasoning", "Analytical reasoning", "Reading comprehension", "Argument analysis", "Test strategy"]
+    },
+    {
+      "id": "khan-mcat",
+      "title": "MCAT Prep",
+      "category": "Competitive Exams",
+      "level": "advanced",
+      "source": "Khan Academy",
+      "source_url": "https://www.khanacademy.org/test-prep/mcat",
+      "topics": ["Biology", "Biochemistry", "Physics", "Psychology", "Critical analysis"]
+    },
+    {
+      "id": "collegeboard-sat-practice",
+      "title": "Official SAT Practice",
+      "category": "Competitive Exams",
+      "level": "beginner",
+      "source": "College Board",
+      "source_url": "https://satsuite.collegeboard.org/sat/practice-preparation",
+      "topics": ["Reading", "Writing", "Math", "Practice tests", "Score feedback"]
+    },
+    {
+      "id": "ets-gre",
+      "title": "GRE Test Preparation",
+      "category": "Competitive Exams",
+      "level": "advanced",
+      "source": "ETS",
+      "source_url": "https://www.ets.org/gre/test-takers/general-test/prepare.html",
+      "topics": ["Verbal reasoning", "Quantitative reasoning", "Analytical writing", "Practice tests", "Test strategy"]
+    },
+    {
+      "id": "ets-toefl",
+      "title": "TOEFL iBT Preparation",
+      "category": "Competitive Exams",
+      "level": "intermediate",
+      "source": "ETS",
+      "source_url": "https://www.ets.org/toefl/test-takers/ibt/prepare.html",
+      "topics": ["Reading", "Listening", "Speaking", "Writing", "Practice tests"]
+    },
+    {
+      "id": "figma-resource-library",
+      "title": "Figma Resource Library",
+      "category": "Design",
+      "level": "beginner",
+      "source": "Figma",
+      "source_url": "https://www.figma.com/resource-library/",
+      "topics": ["Interface design", "Prototyping", "Design systems", "Components", "Collaboration"]
+    },
+    {
+      "id": "canva-design-school",
+      "title": "Canva Design School",
+      "category": "Design",
+      "level": "beginner",
+      "source": "Canva",
+      "source_url": "https://www.canva.com/designschool/",
+      "topics": ["Graphic design", "Typography", "Color", "Layout", "Branding"]
+    },
+    {
+      "id": "google-ux-design",
+      "title": "Google UX Design",
+      "category": "Design",
+      "level": "beginner",
+      "source": "Coursera (Google)",
+      "source_url": "https://www.coursera.org/professional-certificates/google-ux-design",
+      "topics": ["User research", "Wireframing", "Prototyping", "Usability testing", "Portfolio"]
+    },
+    {
+      "id": "material-design-3",
+      "title": "Material Design 3",
+      "category": "Design",
+      "level": "beginner",
+      "source": "Google Material Design",
+      "source_url": "https://m3.material.io/",
+      "topics": ["Design systems", "Color", "Typography", "Components", "Accessibility"]
+    },
+    {
+      "id": "stanford-dschool",
+      "title": "Design Thinking Resources",
+      "category": "Design",
+      "level": "intermediate",
+      "source": "Stanford d.school",
+      "source_url": "https://dschool.stanford.edu/resources",
+      "topics": ["Empathy", "Define", "Ideate", "Prototype", "Test"]
+    },
+    {
+      "id": "wikipedia-outline-design",
+      "title": "Outline of Design",
+      "category": "Design",
+      "level": "beginner",
+      "source": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Outline_of_design",
+      "topics": ["Design disciplines", "Design theory", "Design process", "Design tools", "Design history"]
+    }
+  ]
+}

@@ -1,32 +1,163 @@
 export type Priority = 'Critical' | 'High' | 'Medium' | 'Low'
-export interface Analysis {
-  title: string; document_type: string; summary: string
-  important_dates: { date: string; label: string; uncertain: boolean }[]
-  people_and_organizations: string[]; required_deliverables: string[]; risks: string[]; missing_information: string[]
-}
+export type RiskLevel = 'High Risk' | 'Medium Risk' | 'Low Risk'
+export type MasteryLevel = 'Strong' | 'Medium' | 'Weak'
+
 export interface Doc {
-  id: string; filename: string; document_type: string; summary: string | null; created_at: string
-  analyzed: boolean; analysis_source: 'gemini' | 'fallback' | null; analysis_note: string | null
-  char_count: number; analysis: Analysis | null
+  id: string
+  filename: string
+  document_type: string
+  created_at: string
+  char_count: number
+  preview: string
 }
-export interface Task {
-  id: string; document_id: string; title: string; description: string; priority: Priority; due_date: string | null
-  status: 'pending' | 'completed'; evidence: string; dependencies: string[]; next_action: string
-  priority_reason: string; due_uncertain: boolean; inferred_date: string | null; inferred_label: string | null; user_edited: boolean; source_document?: string; created_at: string
+
+export interface Preset {
+  id: string
+  title: string
+  description: string
+  topics: string[]
 }
-export interface Step {
-  order: number; task_id: string; title: string; priority: Priority; due_date: string | null
-  suggested_action: string; depends_on_steps: number[]; status: string
+
+export interface Course {
+  id: string
+  title: string
+  category: string
+  level: 'beginner' | 'intermediate' | 'advanced'
+  source: string
+  source_url: string
+  topics: string[]
 }
-export interface Workflow {
-  id: string; title: string; objective: string; steps: Step[]; progress: number; completion_criteria: string; status: string; created_at: string
+
+export interface CatalogResponse {
+  total: number
+  catalog_total: number
+  categories: string[]
+  courses: Course[]
 }
-export interface Action {
-  id: string; workflow_id: string | null; action_type: string; content: string; approval_status: string; created_at: string; title: string
+
+export interface QuizQuestion {
+  id: string
+  topic: string
+  difficulty: 'beginner' | 'intermediate' | 'advanced'
+  question: string
+  options: string[]
 }
+
+export interface Quiz {
+  id: string
+  title: string
+  subject: string
+  difficulty: string
+  source_doc_id: string | null
+  source_type: 'topic' | 'document' | 'course'
+  course_id: string | null
+  course: Course | null
+  generation_source: 'gemini' | 'fallback'
+  generation_note: string
+  question_count: number
+  topics: string[]
+  questions: QuizQuestion[]
+  created_at: string
+}
+
+export interface TopicScore {
+  topic: string
+  correct: number
+  total: number
+  percentage: number
+  status: MasteryLevel
+  risk_level: RiskLevel
+}
+
+export interface QuizItemResult {
+  question_id: string
+  topic: string
+  question: string
+  options: string[]
+  selected_index: number
+  correct_index: number
+  is_correct: boolean
+  explanation: string
+}
+
+export interface QuizAttempt {
+  id: string
+  quiz_id: string
+  quiz_title: string
+  subject: string
+  course_id: string | null
+  course: Course | null
+  overall_score: number
+  correct_count: number
+  total_count: number
+  risk_score: number
+  risk_level: RiskLevel
+  topic_scores: TopicScore[]
+  weak_topics: string[]
+  diagnostic_summary: string
+  items?: QuizItemResult[]
+  created_at: string
+}
+
+export interface StudyStep {
+  order: number
+  topic: string
+  title: string
+  objective: string
+  action: string
+  practice_prompt: string
+  estimated_minutes: number
+  priority: Priority
+  completed: boolean
+  resource_title: string
+  resource_url: string
+  resource_source: string
+}
+
+export interface StudyPlan {
+  id: string
+  attempt_id: string
+  quiz_id: string
+  title: string
+  objective: string
+  weak_topics: string[]
+  steps: StudyStep[]
+  progress: number
+  status: 'active' | 'completed'
+  completion_criteria: string
+  course_id: string | null
+  course: Course | null
+  generation_source: 'gemini' | 'fallback'
+  generation_note: string
+  created_at: string
+}
+
+export interface CoachStats {
+  quizzes_taken: number
+  avg_score: number
+  risk_score: number
+  risk_level: RiskLevel
+  weak_topics_count: number
+  weak_topics: string[]
+  active_plan_progress: number
+  topic_mastery: TopicScore[]
+  latest_attempt_id: string | null
+}
+
 export interface Stats {
-  documents: number; tasks: number; pending: number; completed: number; overdue: number
-  by_priority: Record<Priority, number>; upcoming: { id: string; title: string; due_date: string; priority: Priority }[]
+  documents: number
+  coach: CoachStats
 }
-export interface Activity { id: string; event_type: string; description: string; created_at: string }
-export interface Health { status: string; ai_configured: boolean; model: string }
+
+export interface Activity {
+  id: string
+  event_type: string
+  description: string
+  created_at: string
+}
+
+export interface Health {
+  status: string
+  ai_configured: boolean
+  model: string
+}
